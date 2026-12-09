@@ -410,6 +410,41 @@
     .cozum .adim math { font-size: .9em; }
     .cozum .adim.uzun math { font-size: .8em; }
   }
+  /* BÜYÜTME (2026-12-09, hoca isteği): yalnız sayfa içi görünüm ve 1200 px üzeri pencere; yazı 14 px yerine 16 px, denklemler daha büyük. Sunum modu ve telefon değişmez. Kurallar ölçümle üretildi; taşan öğeler eski boyda bırakıldı. */
+  @media (min-width: 1200px) {
+    body:not(.sunum) .section-body { font-size: 16px; }
+    body:not(.sunum) .section-body .controls label { font-size: 15px; }
+    body:not(.sunum) .section-body button { font-size: 13.5px; }
+    body:not(.sunum) .section-body select { font-size: 15px; }
+    body:not(.sunum) .section-body .card { font-size: 15px; }
+    body:not(.sunum) .section-body .card h4 { font-size: 15px; }
+    body:not(.sunum) .section-body .formula { font-size: 20.5px; }
+    body:not(.sunum) .section-body .info-box { font-size: 15px; }
+    body:not(.sunum) .section-body .warn-box { font-size: 15px; }
+    body:not(.sunum) .section-body table { font-size: 14.5px; }
+    body:not(.sunum) .section-body .stat-card .label { font-size: 12px; }
+    body:not(.sunum) .section-body .stat-card .value { font-size: 23px; }
+    body:not(.sunum) .section-body details.cevap summary { font-size: 14.5px; }
+    body:not(.sunum) .section-body .quiz-item { font-size: 18.5px; }
+    body:not(.sunum) .section-body .quiz-fb { font-size: 15px; }
+    body:not(.sunum) .section-body .fin { font-size: 15px; }
+    body:not(.sunum) .section-body .note { font-size: 13px; }
+    body:not(.sunum) .section-body .ad-hucre span { font-size: 13.5px; }
+    body:not(.sunum) .section-body .ad-hucre b { font-size: 23px; }
+    body:not(.sunum) .section-body .ad-hucre i { font-size: 12.5px; }
+    body:not(.sunum) .section-body .ad-adimlar button { font-size: 14.5px; }
+    body:not(.sunum) .section-body .ad-adim h5 { font-size: 17px; }
+    body:not(.sunum) .section-body .ad-f { font-size: 20.5px; }
+    body:not(.sunum) .section-body .formula .acik { font-size: 17.5px; }
+    body:not(.sunum) .section-body .cozum .adim { font-size: 15.5px; }
+    body:not(.sunum) .section-body .kutular div small { font-size: 11.5px; }
+    body:not(.sunum) .section-body .sira div { font-size: 13.5px; }
+    body:not(.sunum) .section-body .sira div small { font-size: 10.5px; }
+    body:not(.sunum) .section-body .kutugrafik .et { font-size: 12.5px; }
+    body:not(.sunum) .section-body .calc input[type="text"] { font-size: 16px; }
+    body:not(.sunum) .section-body .ka-sat > b { font-size: 17px; }
+    body:not(.sunum) .section-body .ka-iki .ad-f { font-size: 18.5px; }
+  }
 </style>
 </head>
 <body>

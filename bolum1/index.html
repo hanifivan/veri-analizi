@@ -308,6 +308,41 @@
     body:not(.sunum) .pgrid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } body:not(.sunum) .pdot { font-size: 10px; border-width: 2px; }
   }
   @media print { #sunum-ac, #sunum-bar { display: none !important; } }
+  /* BÜYÜTME (2026-12-09, hoca isteği): yalnız sayfa içi görünüm ve 1200 px üzeri pencere; yazı 14 px yerine 16 px, denklemler daha büyük. Sunum modu ve telefon değişmez. Kurallar ölçümle üretildi; taşan öğeler eski boyda bırakıldı. */
+  @media (min-width: 1200px) {
+    body:not(.sunum) .section-body { font-size: 16px; }
+    body:not(.sunum) .section-body .controls label { font-size: 15px; }
+    body:not(.sunum) .section-body button { font-size: 13.5px; }
+    body:not(.sunum) .section-body select { font-size: 15px; }
+    body:not(.sunum) .section-body .card { font-size: 15px; }
+    body:not(.sunum) .section-body .card h4 { font-size: 15px; }
+    body:not(.sunum) .section-body .info-box { font-size: 15px; }
+    body:not(.sunum) .section-body .warn-box { font-size: 15px; }
+    body:not(.sunum) .section-body .quote { font-size: 23px; }
+    body:not(.sunum) .section-body table { font-size: 14.5px; }
+    body:not(.sunum) .section-body .stat-card .label { font-size: 12px; }
+    body:not(.sunum) .section-body .stat-card .value { font-size: 23px; }
+    body:not(.sunum) .section-body details.kd > summary { font-size: 15px; }
+    body:not(.sunum) .section-body details.kd .kd-body { font-size: 15px; }
+    body:not(.sunum) .section-body details.cevap summary { font-size: 14.5px; }
+    body:not(.sunum) .section-body .step { font-size: 15px; }
+    body:not(.sunum) .section-body .legend { font-size: 13.5px; }
+    body:not(.sunum) .section-body .chain .link { font-size: 15px; }
+    body:not(.sunum) .section-body .chain .link b { font-size: 13.5px; }
+    body:not(.sunum) .section-body .quiz-item { font-size: 18.5px; }
+    body:not(.sunum) .section-body .quiz-fb { font-size: 15px; }
+    body:not(.sunum) .section-body .pdot { font-size: 12.5px; }
+    body:not(.sunum) .section-body .rawgrid { font-size: 13.5px; }
+    body:not(.sunum) .section-body .stem { font-size: 19.5px; }
+    body:not(.sunum) .section-body .stem .cnt { font-size: 15px; }
+    body:not(.sunum) .section-body .checklist label { font-size: 15px; }
+    body:not(.sunum) .section-body .fin { font-size: 15px; }
+    body:not(.sunum) .section-body .note { font-size: 13px; }
+    body:not(.sunum) .section-body .ad-hucre span { font-size: 13.5px; }
+    body:not(.sunum) .section-body .ad-hucre b { font-size: 23px; }
+    body:not(.sunum) .section-body .ad-hucre i { font-size: 12.5px; }
+    body:not(.sunum) .section-body .ad-adimlar button { font-size: 14.5px; }
+  }
 </style>
 </head>
 <body>

@@ -494,6 +494,35 @@
     .zt-kes th, .zt-kes td { padding: 3px 6px; }
     .num-in { width: 64px; }
   }
+  /* BÜYÜTME (2026-12-09, hoca isteği): yalnız sayfa içi görünüm ve 1200 px üzeri pencere; yazı 14 px yerine 16 px, denklemler daha büyük. Sunum modu ve telefon değişmez. Kurallar ölçümle üretildi; taşan öğeler eski boyda bırakıldı. */
+  @media (min-width: 1200px) {
+    body:not(.sunum) .section-body { font-size: 16px; }
+    body:not(.sunum) .section-body .controls label { font-size: 15px; }
+    body:not(.sunum) .section-body button { font-size: 13.5px; }
+    body:not(.sunum) .section-body .card { font-size: 15px; }
+    body:not(.sunum) .section-body .card h4 { font-size: 15px; }
+    body:not(.sunum) .section-body .formula { font-size: 20.5px; }
+    body:not(.sunum) .section-body .info-box { font-size: 15px; }
+    body:not(.sunum) .section-body .warn-box { font-size: 15px; }
+    body:not(.sunum) .section-body table { font-size: 14.5px; }
+    body:not(.sunum) .section-body .stat-card .label { font-size: 12px; }
+    body:not(.sunum) .section-body .stat-card .value { font-size: 23px; }
+    body:not(.sunum) .section-body .fin { font-size: 15px; }
+    body:not(.sunum) .section-body .note { font-size: 13px; }
+    body:not(.sunum) .section-body .formula .acik { font-size: 17.5px; }
+    body:not(.sunum) .section-body .cozum .adim { font-size: 15.5px; }
+    body:not(.sunum) .section-body .kd-soru h4 { font-size: 16px; }
+    body:not(.sunum) .section-body .alt-b { font-size: 18.5px; }
+    body:not(.sunum) .section-body .zt-kes table { font-size: 15px; }
+    body:not(.sunum) .section-body .zt-kes .ac { font-size: 14.5px; }
+    body:not(.sunum) .section-body .chips span { font-size: 15px; }
+    body:not(.sunum) .section-body .pc-adim { font-size: 16px; }
+    body:not(.sunum) .section-body .num-in { font-size: 16px; }
+    body:not(.sunum) .section-body .na-adim { font-size: 15.5px; }
+    body:not(.sunum) .section-body .hazir button { font-size: 13.5px; }
+    body:not(.sunum) .section-body .nsvg .alanyaz { font-size: 15px; }
+    body:not(.sunum) #s2 .section-body .grid3 .card, body:not(.sunum) #s2 .section-body .grid3 .card h4 { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
