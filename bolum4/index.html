@@ -494,6 +494,8 @@
     .zt-kes th, .zt-kes td { padding: 3px 6px; }
     .num-in { width: 64px; }
   }
+  /* 2026-12-22: 768-1199 px arasında (tablet) toplama ve çarpma kuralı kartları taşıyordu; tek sütun */
+  @media(min-width:701px) and (max-width:1199px) { #s2 .grid3 { grid-template-columns: minmax(0, 1fr); } }
   /* BÜYÜTME (2026-12-09, hoca isteği): yalnız sayfa içi görünüm ve 1200 px üzeri pencere; yazı 14 px yerine 16 px, denklemler daha büyük. Sunum modu ve telefon değişmez. Kurallar ölçümle üretildi; taşan öğeler eski boyda bırakıldı. */
   @media (min-width: 1200px) {
     body:not(.sunum) .section-body { font-size: 16px; }
@@ -533,12 +535,14 @@
   <a href="#s1">1. Olasılık ve temel kavramlar</a>
   <a href="#a12">Tanımlar ve olay türleri</a>
   <a href="#a13">Olasılığın kuralları</a>
-  <a href="#a14">Klasik ve frekans olasılığı</a>
+  <a href="#a14">Gelişim aşamaları, klasik olasılık</a>
   <div class="section-label">2. Kurallar ve sayma</div>
   <a href="#s2">2. Olasılık kuralları, sayma</a>
   <a href="#a22">Permütasyon ve kombinasyon</a>
   <div class="section-label">3. Şartlı olasılık</div>
   <a href="#s3">3. Şartlı olasılık ve Bayes</a>
+  <a href="#a31">Sonuçtan sebebe</a>
+  <a href="#a33">Mucize haberi, râvi sayısı</a>
   <div class="section-label">4. Şans değişkenleri</div>
   <a href="#s4">4. Beklenen değer ve varyans</a>
   <div class="section-label">5. Dağılımlar</div>
@@ -584,6 +588,7 @@
     <a href="../bolum3/">← 3. Bölüm: Değişkenlik, Çarpıklık ve Basıklık Ölçüleri</a>
     <a href="../">Ders ana sayfası</a>
     <a href="veri_analizi_4_bolum.pdf" download>⤓ Sunumu PDF olarak indir</a>
+    <a href="../bolum5/">5. Bölüm: Örnekleme Dağılımı ve Hipotez Testleri →</a>
   </div>
 </header>
 
@@ -621,6 +626,11 @@
       <tr><td><b>Bağımsız</b></td><td>Birinin ortaya çıkması ötekiyle ilişkisizdir.</td><td>İkinci çocuğun erkek olma olasılığı, birincinin cinsiyetinden etkilenmez.</td></tr>
       <tr><td><b>Bağımlı</b></td><td>Birinin ortaya çıkması ötekinin olasılığını etkiler.</td><td>Yurttaki 52 öğrenciden iadesiz iki öğrenci seçmek: ilk seçimde 52, ikincide 51 kişi var.</td></tr>
     </table></div>
+    <div class="card"><div class="iki-g">
+      <div><svg class="kutu-svg" viewBox="0 0 240 150" role="img" aria-label="Ayrık olaylar"><rect x="4" y="4" width="232" height="142" rx="6" fill="#F6F8FC" stroke="#94A3B8"/><text x="14" y="22" font-size="13" font-weight="700" fill="#1E2D5E">S</text><circle cx="78" cy="80" r="44" fill="#BDD7EE" fill-opacity=".8" stroke="#1F77B4" stroke-width="2"/><circle cx="168" cy="80" r="44" fill="#F8CBAD" fill-opacity=".8" stroke="#C55A11" stroke-width="2"/><text x="78" y="85" text-anchor="middle" font-size="16" font-weight="700">A</text><text x="168" y="85" text-anchor="middle" font-size="16" font-weight="700">B</text></svg><div class="bas" style="text-align:center;font-weight:700;color:var(--navy)">Ayrık (bağdaşmaz): ortak alan yok, P(A ve B) = 0</div></div>
+      <div><svg class="kutu-svg" viewBox="0 0 240 150" role="img" aria-label="Bağdaşır olaylar"><rect x="4" y="4" width="232" height="142" rx="6" fill="#F6F8FC" stroke="#94A3B8"/><text x="14" y="22" font-size="13" font-weight="700" fill="#1E2D5E">S</text><circle cx="98" cy="80" r="48" fill="#BDD7EE" fill-opacity=".8" stroke="#1F77B4" stroke-width="2"/><circle cx="146" cy="80" r="48" fill="#F8CBAD" fill-opacity=".7" stroke="#C55A11" stroke-width="2"/><text x="78" y="85" text-anchor="middle" font-size="16" font-weight="700">A</text><text x="166" y="85" text-anchor="middle" font-size="16" font-weight="700">B</text><text x="122" y="84" text-anchor="middle" font-size="11" font-weight="700">A ve B</text></svg><div class="bas" style="text-align:center;font-weight:700;color:var(--navy)">Bağdaşır: ortak alan var, P(A ve B) &gt; 0</div></div>
+    </div></div>
+    <div class="warn-box"><b>Sık karışan nokta:</b> ayrık olaylar bağımsız değildir, tersine birbirine en güçlü biçimde bağımlıdır: para tura gelirse yazı gelme olasılığı 0'a düşer. Her tümleyen çift ayrıktır, ama her ayrık çift tümleyen değildir (zarda 1 ile 2 gelmesi ayrıktır, tümleyen değildir).</div>
     <div class="info-box">Torbada 6 beyaz ve 8 kırmızı bilye varken 3 bilye çekiliyor: çekilen bilye <b>iade edilirse</b> olaylar bağımsız, <b>iade edilmezse</b> bağımlıdır. İade fikri ilerde yeniden karşımıza çıkacak: permütasyon ve kombinasyon iadesiz, binom dağılımı iadeli seçimdir.</div>
 
     <h3 class="alt-b" id="a13">Olasılığın temel kuralları</h3>
@@ -638,10 +648,16 @@
       </div>
     </div>
 
-    <h3 class="alt-b" id="a14">Olasılığın gelişim aşamaları: klasik ve frekans olasılığı</h3>
-    <p>Olasılık kavramı üç aşamada gelişmiştir: <b>klasik (a priori)</b> olasılık deneyden önce mantıkla, <b>frekans (a posteriori)</b> olasılığı deneyden sonra gözlemle, <b>aksiyomatik</b> olasılık ise yukarıdaki temel kurallarla bulunur. Bu sıralama olasılık teorisinin tarihsel gelişimini gösterir.</p>
+    <h3 class="alt-b" id="a14">Olasılığın gelişim aşamaları ve klasik olasılık</h3>
+    <p>Olasılık kavramı tarihsel olarak şu aşamalardan geçmiştir:</p>
+    <div class="grid2">
+      <div class="card"><h4>Klasik (a priori) olasılık</h4>Deneyden önce, mantıkla bulunur: zarın altı eş olasılıklı yüzü vardır.</div>
+      <div class="card"><h4>Frekans (a posteriori) olasılığı</h4>Deneyden sonra, gözlemle bulunur: deney çok kez tekrarlanır, göreli frekansa bakılır.</div>
+      <div class="card"><h4>Aksiyomatik olasılık</h4>Ayrı bir yorum değil, öteki yorumların hepsinin uyduğu matematiksel çerçevedir (yukarıdaki temel kurallar).</div>
+      <div class="card"><h4>Öznel olasılık (subjective probability)</h4>Olasılığın eldeki bilgiye dayanan <b>inanç derecesi</b> olarak yorumlanmasıdır (Ramsey 1926, de Finetti 1937). Bayesçi istatistiğin temelidir; Bayes teoremi kısmında yeniden karşımıza çıkacak.</div>
+    </div>
     <div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></mstyle></mfrac></mstyle></mrow></math><span class="acik">klasik olasılık: n(S) örnek uzayının, n(A) A olayına ait eleman sayısı</span></div>
-    <p>Örnek uzayı n(S) adet ayrık ve <b>eşit olasılıklı</b> basit olaydan oluşuyor ve bunların n(A) adedi A olayının özelliğine sahipse A'nın olasılığı yukarıdaki gibidir. Klasik olasılık, <b>tümdengelime</b> dayanan çıkarımlarla olasılığı bulur: deney yapmadan, zarın altı yüzü olduğunu bildiğimiz için 1/6 deriz.</p>
+    <p>Örnek uzayı n(S) adet ayrık ve <b>eşit olasılıklı</b> basit olaydan oluşuyor ve bunların n(A) adedi A olayının özelliğine sahipse A'nın olasılığı yukarıdaki gibidir. Klasik olasılık, <b>tümdengelime</b> (deduction) dayanan çıkarımlarla olasılığı bulur. Tümdengelim, genel bir bilgiden özel bir sonuca varmaktır: deney yapmadan, zarın altı eş olasılıklı yüzü olduğu bilgisinden P(6) = 1/6 sonucuna ulaşılır.</p>
     <div class="widget ornek">
       <div class="soru"><b>Örnek.</b> Bir kapta 5 sarı, 5 lacivert ve 5 yeşil bilye bulunmaktadır. Çekilen bir bilyenin sarı olma olasılığı nedir?</div>
       <div class="cozum" data-cozum>
@@ -810,6 +826,22 @@
         <div class="adim" data-etiket="Yorumu göster"><b>Yorum:</b> İki kural bir arada kullanıldı: şartlı olasılıktan kesişim, toplama kuralından birleşim.</div>
       </div>
     </div>
+    <h3 class="alt-b" id="a31">Sonuçtan sebebe: eserden müessire</h3>
+    <p><b>Thomas Bayes</b> (1701?-1761) vaiz ve matematikçiydi. Teoreminin sorduğu soru şudur: <b>Sonucu görüyorum; sebep hakkında ne kadar emin olabilirim?</b></p>
+    <div class="card"><svg class="kutu-svg" viewBox="0 0 520 150" role="img" aria-label="Sebepten sonuca ve sonuçtan sebebe">
+      <rect x="20" y="40" width="130" height="62" rx="10" fill="#1E2D5E"/><text x="85" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">SEBEP</text><text x="85" y="88" text-anchor="middle" font-size="13" fill="#fff">(müessir)</text>
+      <rect x="370" y="40" width="130" height="62" rx="10" fill="#028090"/><text x="435" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">SONUÇ</text><text x="435" y="88" text-anchor="middle" font-size="13" fill="#fff">(eser)</text>
+      <path d="M156,52 H360" stroke="#1E2D5E" stroke-width="3"/><path d="M362,52 l-12,-7 v14z" fill="#1E2D5E"/>
+      <text x="258" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2D5E">Sebepten sonuca · burhân-ı limmî</text><text x="258" y="46" text-anchor="middle" font-size="13" fill="#1E2D5E">P(sonuç | sebep)</text>
+      <path d="M364,92 H160" stroke="#C00000" stroke-width="3"/><path d="M158,92 l12,-7 v14z" fill="#C00000"/>
+      <text x="258" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#C00000">Sonuçtan sebebe · burhân-ı innî</text><text x="258" y="130" text-anchor="middle" font-size="13" fill="#C00000">P(sebep | sonuç): Bayes teoremi</text>
+    </svg></div>
+    <ul>
+      <li>Nizam delili de eserden müessire gider; âlemdeki düzenden o düzeni kurana varır.</li>
+      <li>Richard Price (1763), Bayes'in makalesini sunarken bu yöntemin “Tanrı'nın varlığına gaye sebeplerden (final causes) getirilen delili” pekiştirmeye yaradığını yazar. Teolojik yorum Price'a aittir; Bayes'in makaleyi hangi amaçla yazdığı bilinmez.</li>
+      <li><b>Burhan kesin bilgi (yakîn) verir; Bayes teoremi ise kanaatin derecesini, yani olasılığı verir.</b></li>
+    </ul>
+    <div class="info-box">Şemadaki iki ok şartlı olasılığın iki yönüdür: P(sonuç | sebep) çoğu zaman bilinir (matbaanın hata oranı gibi), aranan ise P(sebep | sonuç) değeridir. Aşağıdaki formül bu geçişi yapar.<div class="ek ek-ornek"><b>Terimler</b>Burhân-ı limmî: sebepten sonuca giden burhan (ateş varsa duman vardır). Burhân-ı innî: sonuçtan sebebe giden burhan (duman görülüyorsa ateş vardır). Eser: meydana gelen sonuç; müessir: eseri meydana getiren. Yakîn: şüphe taşımayan kesin bilgi.</div></div>
     <h3 class="alt-b" id="a32">Bayes teoremi</h3>
     <p>Bayes teoremi, sonuç bilindiğinde sonucun hangi olasılıkla hangi sebepten (olaydan) kaynaklandığıyla ilgilenir. Örneğin depodan rastgele seçilen bir kitabın hatalı çıkması hâlinde, kitabın 1. matbaadan gelmiş olma olasılığı Bayes teoremiyle bulunur. Paydadaki toplam, hatalı kitabın gelebileceği bütün yolların toplamıdır (toplam olasılık).</p>
     <div class="formula uzun"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow></mstyle></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mstyle></mfrac></mstyle></mrow></math></div>
@@ -822,6 +854,31 @@
         <div class="adim ser" data-etiket="Çözümü göster"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mn>1</mn></msub><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mo stretchy="false">(</mo><mn>0,02</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,50</mn><mo stretchy="false">)</mo></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mo stretchy="false">(</mo><mn>0,02</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,50</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0,02</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,25</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0,04</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,25</mn><mo stretchy="false">)</mo></mrow></mstyle></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mn>0,010</mn></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mn>0,025</mn></mrow></mstyle></mfrac></mstyle><mo>=</mo><mn>0,40</mn></mrow></math></div>
         <div class="adim" data-etiket="Yorumu göster"><b>Yorum:</b> Payda P(A) = 0,025'tir. Depodaki 1000 kitabın 25'i hatalıdır; bunların 10'u 1. matbaadan gelir ve 10/25 = 0,40 bulunur.</div>
       </div>
+    </div>
+    <h3 class="alt-b" id="a33">Mucize haberine inanılır mı?</h3>
+    <div class="grid3">
+      <div class="card"><h4>Önsel olasılık (prior probability)</h4>Delilden önceki kanaat.<br><i>Matbaa örneğinde: kitabın 1. matbaadan gelme olasılığı 0,50.</i></div>
+      <div class="card"><h4>Delil (evidence)</h4>Gözlenen sonuç.<br><i>Kitabın hatalı çıkması.</i></div>
+      <div class="card"><h4>Sonsal olasılık (posterior probability)</h4>Delilden sonraki kanaat.<br><i>0,010 / 0,025 = 0,40: delil kanaati 0,50'den 0,40'a indirdi.</i></div>
+    </div>
+    <div class="card"><b>Hume (1748):</b> “Hiçbir tanıklık bir mucizeyi ispata yetmez; meğerki tanıklığın yanlış çıkması, bildirdiği olaydan daha büyük bir mucize olsun.”<br><br><b>Price (1767):</b> “İmkânsız olan ile olasılığı düşük olan arasında sonsuz fark vardır.” Price'ın örneği piyangodur: belirli bir numaranın çıkma olasılığı çok küçüktür, yine de gazetenin bildirdiği sonuca inanırız.</div>
+    <div class="info-box">İkisi de aynı iki şeyi tartar: olayın <b>önsel olasılığı</b> ve <b>delilin gücü</b>. Bayes teoremi taraf tutmaz; sonucu bu ikisi belirler. Aynı delil, önsel olasılığı farklı olan iki kişide farklı sonsal olasılık verir; bu, öznel olasılık anlayışıdır.</div>
+    <div class="widget ornek">
+      <div class="soru"><b>Örnek: Râvi sayısı ve haberin doğruluğu.</b> D: haberin doğru olması, P(D) = 0,01. R: bir râvinin “oldu” demesi; haber doğruysa P(R | D) = 0,90, yanlışsa P(R | D′) = 0,10. Râviler birbirinden bağımsızdır. n râvinin hepsi “oldu” diyorsa haberin doğru olma olasılığı nedir?</div>
+      <div class="cozum" data-cozum>
+        <button class="cz-btn"></button> <button class="cz-hep">Tümü</button>
+        <div class="adim ser" data-etiket="Formülü göster"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo>∣</mo><msub><mi>R</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><mo stretchy="false">(</mo><mn>0,90</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><mo stretchy="false">(</mo><mn>0,90</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><msup><mi>D</mi><mi>′</mi></msup><mo stretchy="false">)</mo><mspace width="0.167em" /><mo stretchy="false">(</mo><mn>0,10</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mstyle></mfrac></mstyle></mrow></math></div>
+        <div class="adim ser" data-etiket="Tek râvi (n = 1)"><math xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mo stretchy="false">(</mo><mn>0,01</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,90</mn><mo stretchy="false">)</mo></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mo stretchy="false">(</mo><mn>0,01</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,90</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0,99</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0,10</mn><mo stretchy="false">)</mo></mrow></mstyle></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mstyle displaystyle="true" scriptlevel="0"><mrow><mn>0,009</mn></mrow></mstyle><mstyle displaystyle="true" scriptlevel="0"><mrow><mn>0,108</mn></mrow></mstyle></mfrac></mstyle><mo>=</mo><mn>0,083</mn></mrow></math><br>Tek râvinin haberi (haber-i vâhid) olasılığı 0,01'den 0,083'e çıkarır.</div>
+        <div class="adim ser" data-etiket="Râvi sayısı artınca"><div class="tw dar" style="margin:0 auto"><table class="sut-yaz"><tr><th>Râvi sayısı n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>P(D | hepsi “oldu”)</td><td>0,010</td><td>0,083</td><td>0,450</td><td>0,880</td><td>0,985</td></tr></table></div>Bağımsız râviler çoğaldıkça (tevâtür) olasılık 1'e yaklaşır.</div>
+        <div class="adim" data-etiket="Yorumu göster"><b>Yorum:</b> Sayılar gösterim için seçilmiştir. Hesabın bütün gücü <b>bağımsızlık</b> varsayımından gelir: râviler haberi birbirinden duymuşsa çarpma kuralı uygulanamaz. Usulde tevâtür bir sayıyla tanımlanmaz; tablo, arkasındaki mantığın olasılık diliyle gösterimidir.</div>
+      </div>
+    </div>
+    <div class="widget">
+      <p style="margin:0 0 .4rem"><b>Deneyin:</b> Önsel olasılığı ve râvi sayısını değiştirin. Her bağımsız râvi, doğru lehine oranı 0,90 / 0,10 = 9 katına çıkarır.</p>
+      <div class="controls"><label>P(D) = <select id="rv-p"><option value="0.5">0,5</option><option value="0.01" selected>0,01</option><option value="0.001">0,001</option><option value="0.000001">0,000001</option><option value="0">0 (imkânsız)</option></select></label>
+        <label>n = <b id="rv-n">2</b></label><input type="range" id="rv-nsl" min="0" max="10" step="1" value="2"></div>
+      <div class="chart-wrap-sm"><canvas id="rv-ch"></canvas></div>
+      <div class="info-box" id="rv-acik"></div>
     </div>
   </div>
 </section>
@@ -1150,7 +1207,7 @@
   <b>Hazırlayan: Doç. Dr. M. Hanifi VAN</b><br>
   Van Yüzüncü Yıl Üniversitesi, İİBF Ekonometri Bölümü · Veri Analizi dersi, 4. Bölüm<br>
   <span class="telif">© 2026 Doç. Dr. M. Hanifi VAN. Tüm hakları saklıdır; izinsiz çoğaltılamaz ve dağıtılamaz.</span><br>
-  <a href="../bolum3/">← 3. Bölüm</a> · <a href="../">Ders ana sayfası</a> · <a href="veri_analizi_4_bolum.pdf" download>Sunumu PDF olarak indir</a>
+  <a href="../bolum3/">← 3. Bölüm</a> · <a href="../">Ders ana sayfası</a> · <a href="veri_analizi_4_bolum.pdf" download>Sunumu PDF olarak indir</a> · <a href="../bolum5/">5. Bölüm →</a>
 </footer>
 </main>
 
@@ -1422,6 +1479,19 @@ function naCiz() {
 }
 ['na-mu', 'na-sd', 'na-a', 'na-b'].forEach(id => $(id).oninput = naCiz);
 document.querySelectorAll('.hazir button[data-p]').forEach(b => b.onclick = () => { const [m, s, a, bb] = b.dataset.p.split('|'); $('na-mu').value = m; $('na-sd').value = s; $('na-a').value = a; $('na-b').value = bb; naCiz(); }); naCiz();
+
+// ---------- 3: râvi sayısı ve haberin doğruluğu (Bayes) ----------
+const rvSon = (p, n) => p * 0.9 ** n / (p * 0.9 ** n + (1 - p) * 0.1 ** n);
+function rvCiz() {
+  const p = +$('rv-p').value, n = +$('rv-nsl').value; $('rv-n').textContent = n;
+  const xs = [...Array(11).keys()], ys = xs.map(k => p === 0 ? 0 : rvSon(p, k));
+  ciz('rv-ch', { type: 'bar', data: { labels: xs.map(String), datasets: [{ label: 'P(D | n râvinin hepsi “oldu”)', data: ys, backgroundColor: xs.map(k => k === n ? C.orange : '#BDD7EE') }] },
+    options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 1, title: { display: true, text: 'Sonsal olasılık' } }, x: { title: { display: true, text: 'Râvi sayısı n' } } } } });
+  const son = ys[n], ps = String(p).replace('.', ',');
+  $('rv-acik').innerHTML = p === 0 ? 'Önsel olasılık tam 0 ise hiçbir delil onu değiştiremez: pay her zaman 0 kalır. Price\'ın “imkânsız ile olasılığı düşük arasında sonsuz fark vardır” sözü bunu anlatır.'
+    : `Önsel olasılık ${ps}, ${n} bağımsız râvi: sonsal olasılık <b>${son < 0.0005 ? son.toExponential(1).replace('.', ',') : tr(son, 3)}</b>. ` + (son >= 0.5 ? 'Haberin doğru olması artık yanlış olmasından daha olasıdır.' : 'Henüz yanlış olma olasılığı daha büyüktür; râvi sayısını artırın.') + ' Küçük önsel olasılık gereken râvi sayısını artırır, ama sonucu değiştirmez.';
+}
+$('rv-p').onchange = rvCiz; $('rv-nsl').oninput = rvCiz; rvCiz();
 
 // ---------- 7: yapay zeka ----------
 const YZ = { z: [-0.55, 0.006, { 0.55: 'İşareti atmış: 8,9 ortalamanın altında olduğundan z negatiftir.', '-1.1': 'σ\'ya bölmeyi unutmuş: 8,9 − 10 = −1,1.', '-0.275': 'σ yerine σ² = 4\'e bölmüş.' }],
